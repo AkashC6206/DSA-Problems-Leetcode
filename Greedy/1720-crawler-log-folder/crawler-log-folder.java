@@ -4,18 +4,13 @@ class Solution {
 
         for(String folder: logs)
         {
-            if(folder.equals("./"))
-            {
-                continue;
-            }
-            else if(folder.equals("../"))
+            if(folder.equals("../"))
             {
                 if(st.isEmpty()) continue;
                 st.pop();
             }
-            else
+            else if(!folder.equals("./"))
             {
-                // System.out.println(folder);
                 st.push(folder);
             }
         }
